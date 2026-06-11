@@ -1,0 +1,264 @@
+:root {
+    --bg: #070b14;
+    --card: rgba(255, 255, 255, .05);
+    --primary: #4f46e5;
+    --secondary: #06b6d4;
+    --text: #ffffff;
+    --muted: #94a3b8;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: white;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(circle at top left,
+            rgba(79, 70, 229, .15),
+            transparent 30%),
+
+        radial-gradient(circle at bottom right,
+            rgba(6, 182, 212, .15),
+            transparent 30%);
+    z-index: -1;
+}
+
+.navbar {
+    backdrop-filter: blur(15px);
+    background: rgba(0, 0, 0, .3) !important;
+}
+
+.navbar-brand {
+    font-weight: 700;
+    font-size: 1.3rem;
+}
+
+.nav-link {
+    color: white !important;
+    margin-left: 15px;
+}
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+}
+
+.gradient-text {
+    background: linear-gradient(90deg,
+            #60a5fa,
+            #a78bfa);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-title {
+    font-size: 4rem;
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+.hero p {
+    color: var(--muted);
+    font-size: 1.15rem;
+}
+
+.btn-main {
+    background: linear-gradient(90deg,
+            #2563eb,
+            #7c3aed);
+    border: none;
+    padding: 14px 30px;
+    border-radius: 50px;
+    color: white;
+    font-weight: 600;
+}
+
+.btn-main:hover {
+    opacity: .9;
+    color: white;
+}
+
+.glass {
+    background: var(--card);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, .08);
+    border-radius: 25px;
+}
+
+.hero-card {
+    padding: 30px;
+}
+
+.hero-card i {
+    font-size: 3rem;
+    color: #60a5fa;
+}
+
+.section {
+    padding: 100px 0;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.section-sub {
+    color: var(--muted);
+    max-width: 700px;
+    margin: auto;
+}
+
+.stat-card {
+    padding: 30px;
+    text-align: center;
+    transition: .4s;
+}
+
+.stat-card:hover {
+    transform: translateY(-10px);
+}
+
+.counter {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: #60a5fa;
+}
+
+.text-muted-custom {
+    color: var(--muted);
+}
+
+.story-card {
+    padding: 30px;
+    height: 100%;
+    transition: .4s;
+}
+
+.story-card:hover {
+    transform: translateY(-10px);
+}
+
+.story-icon {
+    width: 70px;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(96, 165, 250, .1);
+    margin-bottom: 20px;
+}
+
+.story-icon i {
+    font-size: 30px;
+    color: #60a5fa;
+}
+
+.compare-card {
+    padding: 40px;
+    height: 100%;
+}
+
+.compare-card i {
+    font-size: 60px;
+    margin-bottom: 20px;
+}
+
+.ai-card i {
+    color: #06b6d4;
+}
+
+.human-card i {
+    color: #60a5fa;
+}
+
+.timeline {
+    border-left: 3px solid #60a5fa;
+    padding-left: 30px;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 40px;
+}
+
+.timeline-item::before {
+    content: '';
+    width: 18px;
+    height: 18px;
+    background: #60a5fa;
+    border-radius: 50%;
+    position: absolute;
+    left: -40px;
+    top: 5px;
+}
+
+.skill-card {
+    padding: 30px;
+    text-align: center;
+    height: 100%;
+    transition: .4s;
+}
+
+.skill-card:hover {
+    transform: translateY(-8px);
+}
+
+.skill-card i {
+    font-size: 3rem;
+    color: #60a5fa;
+    margin-bottom: 15px;
+}
+
+.cta {
+    background:
+        linear-gradient(135deg,
+            rgba(37, 99, 235, .2),
+            rgba(124, 58, 237, .2));
+}
+
+footer {
+    background: #020617;
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: 1s;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media(max-width:768px) {
+
+    .hero-title {
+        font-size: 2.5rem;
+    }
+
+    .hero {
+        text-align: center;
+    }
+
+}

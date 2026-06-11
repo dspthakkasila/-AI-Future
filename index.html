@@ -1,0 +1,1337 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI & The Future of Work</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #070b14;
+            --card: rgba(255, 255, 255, .05);
+            --primary: #4f46e5;
+            --secondary: #06b6d4;
+            --text: #ffffff;
+            --muted: #94a3b8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--bg);
+            color: white;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(circle at top left,
+                    rgba(79, 70, 229, .15),
+                    transparent 30%),
+
+                radial-gradient(circle at bottom right,
+                    rgba(6, 182, 212, .15),
+                    transparent 30%);
+            z-index: -1;
+        }
+
+        .navbar {
+            backdrop-filter: blur(15px);
+            background: rgba(0, 0, 0, .3) !important;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.3rem;
+        }
+
+        .nav-link {
+            color: white !important;
+            margin-left: 15px;
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .gradient-text {
+            background: linear-gradient(90deg,
+                    #60a5fa,
+                    #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            font-weight: 800;
+            line-height: 1.1;
+        }
+
+        .hero p {
+            color: var(--muted);
+            font-size: 1.15rem;
+        }
+
+        .btn-main {
+            background: linear-gradient(90deg,
+                    #2563eb,
+                    #7c3aed);
+            border: none;
+            padding: 14px 30px;
+            border-radius: 50px;
+            color: white;
+            font-weight: 600;
+        }
+
+        .btn-main:hover {
+            opacity: .9;
+            color: white;
+        }
+
+        .glass {
+            background: var(--card);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, .08);
+            border-radius: 25px;
+        }
+
+        .hero-card {
+            padding: 30px;
+        }
+
+        .hero-card i {
+            font-size: 3rem;
+            color: #60a5fa;
+        }
+
+        .section {
+            padding: 100px 0;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .section-sub {
+            color: var(--muted);
+            max-width: 700px;
+            margin: auto;
+        }
+
+        .stat-card {
+            padding: 30px;
+            text-align: center;
+            transition: .4s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .counter {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #60a5fa;
+        }
+
+        .text-muted-custom {
+            color: var(--muted);
+        }
+
+        .story-card {
+            padding: 30px;
+            height: 100%;
+            transition: .4s;
+        }
+
+        .story-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .story-icon {
+            width: 70px;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: rgba(96, 165, 250, .1);
+            margin-bottom: 20px;
+        }
+
+        .story-icon i {
+            font-size: 30px;
+            color: #60a5fa;
+        }
+
+        .compare-card {
+            padding: 40px;
+            height: 100%;
+        }
+
+        .compare-card i {
+            font-size: 60px;
+            margin-bottom: 20px;
+        }
+
+        .ai-card i {
+            color: #06b6d4;
+        }
+
+        .human-card i {
+            color: #60a5fa;
+        }
+
+        .timeline {
+            border-left: 3px solid #60a5fa;
+            padding-left: 30px;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 40px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            width: 18px;
+            height: 18px;
+            background: #60a5fa;
+            border-radius: 50%;
+            position: absolute;
+            left: -40px;
+            top: 5px;
+        }
+
+        .skill-card {
+            padding: 30px;
+            text-align: center;
+            height: 100%;
+            transition: .4s;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .skill-card i {
+            font-size: 3rem;
+            color: #60a5fa;
+            margin-bottom: 15px;
+        }
+
+        .cta {
+            background:
+                linear-gradient(135deg,
+                    rgba(37, 99, 235, .2),
+                    rgba(124, 58, 237, .2));
+        }
+
+        footer {
+            background: #020617;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: 1s;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media(max-width:768px) {
+
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .hero {
+                text-align: center;
+            }
+
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+
+        <div class="container">
+
+            <a class="navbar-brand" href="#">
+                <i class="bi bi-cpu-fill"></i>
+                AI Future
+            </a>
+
+            <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
+
+                <span class="navbar-toggler-icon"></span>
+
+            </button>
+
+            <div class="collapse navbar-collapse" id="menu">
+
+                <ul class="navbar-nav ms-auto">
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#stories">Stories</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#comparison">AI vs Human</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#skills">Skills</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#timeline">Timeline</a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+    <section class="hero">
+
+        <div class="container">
+
+            <div class="row align-items-center">
+
+                <div class="col-lg-7">
+
+                    <h1 class="hero-title">
+
+                        AI Isn't Just Changing Jobs.
+
+                        <span class="gradient-text">
+
+                            It's Changing The Economics Of Work.
+
+                        </span>
+
+                    </h1>
+
+                    <p class="my-4">
+
+                        Companies rushed to adopt Artificial Intelligence.
+
+                        Some expected massive savings.
+
+                        Others expected fewer employees.
+
+                        But the reality is far more complex.
+
+                        Many organizations are discovering that
+                        human expertise, creativity, leadership,
+                        and judgment still provide value that AI
+                        cannot easily replace.
+
+                    </p>
+
+                    <a href="#stories" class="btn btn-main me-2">
+
+                        Explore Insights
+
+                    </a>
+
+                    <a href="#comparison" class="btn btn-outline-light">
+
+                        AI vs Human
+
+                    </a>
+
+                </div>
+
+                <div class="col-lg-5">
+
+                    <div class="glass hero-card">
+
+                        <i class="bi bi-robot"></i>
+
+                        <h3 class="mt-3">
+                            The Human Side Of AI
+                        </h3>
+
+                        <p class="text-muted-custom">
+
+                            A modern look at how AI is reshaping
+                            careers, businesses, hiring, and the future
+                            of work across industries.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- STATISTICS -->
+
+    <section class="section reveal">
+
+        <div class="container">
+
+            <div class="text-center mb-5">
+
+                <h2 class="section-title">
+                    AI Workforce Snapshot
+                </h2>
+
+                <p class="section-sub">
+
+                    A look at how professionals and businesses
+                    are responding to the rapid adoption of AI.
+
+                </p>
+
+            </div>
+
+            <div class="row g-4">
+
+                <div class="col-md-3">
+
+                    <div class="glass stat-card">
+
+                        <div class="counter" data-target="78">
+                            0
+                        </div>
+
+                        <h5>Companies Using AI</h5>
+
+                        <p class="text-muted-custom">
+
+                            Organizations actively integrating AI
+                            into daily workflows.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-3">
+
+                    <div class="glass stat-card">
+
+                        <div class="counter" data-target="65">
+                            0
+                        </div>
+
+                        <h5>Upskilling Employees</h5>
+
+                        <p class="text-muted-custom">
+
+                            Workers learning AI tools to stay relevant.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-3">
+
+                    <div class="glass stat-card">
+
+                        <div class="counter" data-target="61">
+                            0
+                        </div>
+
+                        <h5>Concerned About Jobs</h5>
+
+                        <p class="text-muted-custom">
+
+                            Professionals worried about future changes.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-3">
+
+                    <div class="glass stat-card">
+
+                        <div class="counter" data-target="79">
+                            0
+                        </div>
+
+                        <h5>Value Human Skills</h5>
+
+                        <p class="text-muted-custom">
+
+                            Believe creativity and judgment remain vital.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- EMPLOYEE STORIES -->
+
+    <section id="stories" class="section reveal">
+
+        <div class="container">
+
+            <div class="text-center mb-5">
+
+                <h2 class="section-title">
+                    The Employee Perspective
+                </h2>
+
+                <p class="section-sub">
+
+                    Real-world concerns from workers adapting
+                    to an AI-driven economy.
+
+                </p>
+
+            </div>
+
+            <div class="row g-4">
+
+                <div class="col-lg-4">
+
+                    <div class="glass story-card">
+
+                        <div class="story-icon">
+                            <i class="bi bi-code-slash"></i>
+                        </div>
+
+                        <h4>Software Developer</h4>
+
+                        <p class="text-muted-custom">
+
+                            AI can generate code within seconds.
+
+                            However, companies still require developers
+                            who understand architecture, security,
+                            scalability, debugging, and business logic.
+
+                            Many junior developers now wonder if
+                            entry-level opportunities will shrink.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="col-lg-4">
+
+                    <div class="glass story-card">
+
+                        <div class="story-icon">
+                            <i class="bi bi-mortarboard-fill"></i>
+                        </div>
+
+                        <h4>Fresh Graduate</h4>
+
+                        <p class="text-muted-custom">
+
+                            Students entering the workforce face
+                            increasing pressure to learn AI tools,
+                            build portfolios, and demonstrate skills
+                            beyond traditional academic qualifications.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="col-lg-4">
+
+                    <div class="glass story-card">
+
+                        <div class="story-icon">
+                            <i class="bi bi-headset"></i>
+                        </div>
+
+                        <h4>Customer Support Agent</h4>
+
+                        <p class="text-muted-custom">
+
+                            AI chatbots handle repetitive inquiries.
+
+                            Human agents increasingly focus on
+                            complex situations that require empathy,
+                            problem solving, and decision-making.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="col-lg-4">
+
+                    <div class="glass story-card">
+
+                        <div class="story-icon">
+                            <i class="bi bi-pencil-square"></i>
+                        </div>
+
+                        <h4>Content Writer</h4>
+
+                        <p class="text-muted-custom">
+
+                            AI can generate articles and marketing copy.
+
+                            However, originality, storytelling,
+                            brand voice, and strategic communication
+                            remain difficult to automate fully.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="col-lg-4">
+
+                    <div class="glass story-card">
+
+                        <div class="story-icon">
+                            <i class="bi bi-person-badge-fill"></i>
+                        </div>
+
+                        <h4>Recruiter</h4>
+
+                        <p class="text-muted-custom">
+
+                            Recruiters increasingly seek candidates
+                            who can work effectively with AI tools
+                            rather than avoid them completely.
+
+                            Adaptability is becoming a key skill.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="col-lg-4">
+
+                    <div class="glass story-card">
+
+                        <div class="story-icon">
+                            <i class="bi bi-briefcase-fill"></i>
+                        </div>
+
+                        <h4>Business Owner</h4>
+
+                        <p class="text-muted-custom">
+
+                            Many organizations expected dramatic
+                            cost reductions through AI.
+
+                            Instead, they discovered that human oversight
+                            and expertise are still essential.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- BUSINESS PERSPECTIVE -->
+
+    <section class="section reveal">
+
+        <div class="container">
+
+            <div class="text-center mb-5">
+
+                <h2 class="section-title">
+                    The Business Perspective
+                </h2>
+
+                <p class="section-sub">
+
+                    Why companies continue investing in AI —
+                    and why some are reconsidering
+                    full automation strategies.
+
+                </p>
+
+            </div>
+
+            <div class="row g-4">
+
+                <div class="col-lg-6">
+
+                    <div class="glass story-card">
+
+                        <h3 class="mb-4 text-success">
+
+                            <i class="bi bi-check-circle-fill"></i>
+                            Benefits Of AI
+
+                        </h3>
+
+                        <ul class="list-group list-group-flush">
+
+                            <li class="list-group-item bg-transparent text-white">
+                                24/7 Availability
+                            </li>
+
+                            <li class="list-group-item bg-transparent text-white">
+                                Faster Data Processing
+                            </li>
+
+                            <li class="list-group-item bg-transparent text-white">
+                                Reduced Repetitive Tasks
+                            </li>
+
+                            <li class="list-group-item bg-transparent text-white">
+                                Scalable Operations
+                            </li>
+
+                            <li class="list-group-item bg-transparent text-white">
+                                Improved Productivity
+                            </li>
+
+                        </ul>
+
+                    </div>
+
+                </div>
+
+                <div class="col-lg-6">
+
+                    <div class="glass story-card">
+
+                        <h3 class="mb-4 text-warning">
+
+                            <i class="bi bi-exclamation-triangle-fill"></i>
+                            Hidden Costs
+
+                        </h3>
+
+                        <ul class="list-group list-group-flush">
+
+                            <li class="list-group-item bg-transparent text-white">
+                                AI Infrastructure Costs
+                            </li>
+
+                            <li class="list-group-item bg-transparent text-white">
+                                Enterprise Subscriptions
+                            </li>
+
+                            <li class="list-group-item bg-transparent text-white">
+                                Human Validation
+                            </li>
+
+                            <li class="list-group-item bg-transparent text-white">
+                                Security Risks
+                            </li>
+
+                            <li class="list-group-item bg-transparent text-white">
+                                Compliance Challenges
+                            </li>
+
+                            <li class="list-group-item bg-transparent text-white">
+                                Incorrect AI Responses
+                            </li>
+
+                        </ul>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- COST REALITY -->
+
+    <section class="section reveal">
+
+        <div class="container">
+
+            <div class="glass p-5 text-center">
+
+                <i class="bi bi-cash-stack" style="font-size:70px;color:#60a5fa;">
+                </i>
+
+                <h2 class="mt-4">
+
+                    The Cost Reality Of AI
+
+                </h2>
+
+                <p class="lead text-muted-custom mt-4">
+
+                    Many companies initially believed AI would
+                    significantly reduce workforce expenses.
+
+                    However, implementation costs, premium AI
+                    subscriptions, cloud infrastructure,
+                    security requirements, compliance reviews,
+                    and human oversight often create new
+                    operational expenses.
+
+                    This has led some organizations to conclude
+                    that the most effective strategy is not
+                    AI replacing humans —
+
+                    but AI working alongside humans.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- AI VS HUMAN -->
+
+    <section id="comparison" class="section reveal">
+
+        <div class="container">
+
+            <div class="text-center mb-5">
+
+                <h2 class="section-title">
+                    AI vs Human Strengths
+                </h2>
+
+                <p class="section-sub">
+
+                    The future of work is not about choosing one over the other.
+                    It is about understanding where each excels.
+
+                </p>
+
+            </div>
+
+            <div class="row g-4">
+
+                <div class="col-lg-6">
+
+                    <div class="glass compare-card ai-card">
+
+                        <i class="bi bi-robot"></i>
+
+                        <h3>Artificial Intelligence</h3>
+
+                        <hr>
+
+                        <ul class="mt-4">
+
+                            <li class="mb-3">
+                                Processes massive data instantly
+                            </li>
+
+                            <li class="mb-3">
+                                Works 24/7 without fatigue
+                            </li>
+
+                            <li class="mb-3">
+                                Handles repetitive tasks efficiently
+                            </li>
+
+                            <li class="mb-3">
+                                Scales rapidly across organizations
+                            </li>
+
+                            <li class="mb-3">
+                                Automates routine workflows
+                            </li>
+
+                        </ul>
+
+                    </div>
+
+                </div>
+
+                <div class="col-lg-6">
+
+                    <div class="glass compare-card human-card">
+
+                        <i class="bi bi-person-workspace"></i>
+
+                        <h3>Humans</h3>
+
+                        <hr>
+
+                        <ul class="mt-4">
+
+                            <li class="mb-3">
+                                Critical thinking and judgment
+                            </li>
+
+                            <li class="mb-3">
+                                Creativity and innovation
+                            </li>
+
+                            <li class="mb-3">
+                                Leadership and accountability
+                            </li>
+
+                            <li class="mb-3">
+                                Emotional intelligence
+                            </li>
+
+                            <li class="mb-3">
+                                Complex decision making
+                            </li>
+
+                        </ul>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- TIMELINE -->
+
+    <section id="timeline" class="section reveal">
+
+        <div class="container">
+
+            <div class="text-center mb-5">
+
+                <h2 class="section-title">
+                    AI Adoption Timeline
+                </h2>
+
+                <p class="section-sub">
+
+                    How organizations have approached AI over the last few years.
+
+                </p>
+
+            </div>
+
+            <div class="timeline">
+
+                <div class="timeline-item">
+
+                    <h4>2020</h4>
+
+                    <p class="text-muted-custom">
+
+                        AI adoption accelerates across technology,
+                        finance, healthcare, and customer support.
+
+                    </p>
+
+                </div>
+
+                <div class="timeline-item">
+
+                    <h4>2022</h4>
+
+                    <p class="text-muted-custom">
+
+                        Generative AI becomes mainstream,
+                        transforming content creation and software development.
+
+                    </p>
+
+                </div>
+
+                <div class="timeline-item">
+
+                    <h4>2024</h4>
+
+                    <p class="text-muted-custom">
+
+                        Large enterprises integrate AI into
+                        daily operations and workflows.
+
+                    </p>
+
+                </div>
+
+                <div class="timeline-item">
+
+                    <h4>2026</h4>
+
+                    <p class="text-muted-custom">
+
+                        Organizations evaluate real ROI,
+                        cost effectiveness, and long-term sustainability.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- FUTURE SKILLS -->
+
+    <section id="skills" class="section reveal">
+
+        <div class="container">
+
+            <div class="text-center mb-5">
+
+                <h2 class="section-title">
+                    Future-Proof Skills
+                </h2>
+
+                <p class="section-sub">
+
+                    The abilities that remain valuable regardless of technological change.
+
+                </p>
+
+            </div>
+
+            <div class="row g-4">
+
+                <div class="col-md-4">
+
+                    <div class="glass skill-card">
+
+                        <i class="bi bi-lightbulb-fill"></i>
+
+                        <h4>Critical Thinking</h4>
+
+                        <p class="text-muted-custom">
+
+                            Evaluating information and making sound decisions.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <div class="glass skill-card">
+
+                        <i class="bi bi-chat-dots-fill"></i>
+
+                        <h4>Communication</h4>
+
+                        <p class="text-muted-custom">
+
+                            Explaining ideas clearly and collaborating effectively.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <div class="glass skill-card">
+
+                        <i class="bi bi-people-fill"></i>
+
+                        <h4>Collaboration</h4>
+
+                        <p class="text-muted-custom">
+
+                            Working successfully with people and technology.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <div class="glass skill-card">
+
+                        <i class="bi bi-diagram-3-fill"></i>
+
+                        <h4>Problem Solving</h4>
+
+                        <p class="text-muted-custom">
+
+                            Addressing complex business challenges.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <div class="glass skill-card">
+
+                        <i class="bi bi-compass-fill"></i>
+
+                        <h4>Adaptability</h4>
+
+                        <p class="text-muted-custom">
+
+                            Learning and evolving with industry changes.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <div class="glass skill-card">
+
+                        <i class="bi bi-briefcase-fill"></i>
+
+                        <h4>Business Understanding</h4>
+
+                        <p class="text-muted-custom">
+
+                            Connecting technology with real-world outcomes.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- CTA -->
+
+    <section class="section cta reveal">
+
+        <div class="container">
+
+            <div class="glass p-5 text-center">
+
+                <h2 class="display-5 fw-bold">
+
+                    The Future Isn't AI vs Humans
+
+                </h2>
+
+                <h3 class="gradient-text mt-3">
+
+                    It's AI + Humans
+
+                </h3>
+
+                <p class="lead text-muted-custom mt-4">
+
+                    The organizations that successfully combine
+                    human creativity, leadership, and judgment
+                    with AI efficiency may gain the biggest advantage
+                    in the years ahead.
+
+                </p>
+
+                <a href="#" class="btn btn-main mt-3">
+
+                    Explore The Future
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer class="py-5">
+
+        <div class="container text-center">
+
+            <h4>
+
+                <i class="bi bi-cpu-fill"></i>
+
+                AI & The Future Of Work
+
+            </h4>
+
+            <p class="mt-3 text-muted-custom">
+
+                A modern awareness project exploring
+                Artificial Intelligence, employment,
+                business transformation, and the future workforce.
+
+            </p>
+
+            <hr>
+
+            <p class="mb-0 text-muted-custom">
+
+                Designed with Bootstrap 5 • Bootstrap Icons • JavaScript
+
+            </p>
+
+        </div>
+
+    </footer>
+
+    <!-- BOOTSTRAP -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- COUNTER ANIMATION -->
+
+    <script>
+
+        const counters =
+            document.querySelectorAll('.counter');
+
+        counters.forEach(counter => {
+
+            const target =
+                +counter.getAttribute('data-target');
+
+            let count = 0;
+
+            const updateCounter = () => {
+
+                const increment =
+                    target / 100;
+
+                if (count < target) {
+
+                    count += increment;
+
+                    counter.innerText =
+                        Math.ceil(count) + "%";
+
+                    setTimeout(updateCounter, 20);
+
+                }
+                else {
+
+                    counter.innerText =
+                        target + "%";
+
+                }
+
+            };
+
+            updateCounter();
+
+        });
+
+    </script>
+
+    <!-- SCROLL REVEAL -->
+
+    <script>
+
+        function reveal() {
+
+            let reveals =
+                document.querySelectorAll('.reveal');
+
+            for (let i = 0; i < reveals.length; i++) {
+
+                let windowHeight =
+                    window.innerHeight;
+
+                let revealTop =
+                    reveals[i]
+                        .getBoundingClientRect().top;
+
+                let revealPoint = 100;
+
+                if (revealTop <
+                    windowHeight - revealPoint) {
+
+                    reveals[i]
+                        .classList.add('active');
+
+                }
+
+            }
+
+        }
+
+        window.addEventListener(
+            'scroll',
+            reveal
+        );
+
+        reveal();
+
+    </script>
+
+</body>
+
+</html>
